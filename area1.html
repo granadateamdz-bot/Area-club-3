@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aria — نادي الإنشاد والموسيقى | Music & Nasheed Club</title>
+<meta name="description" content="نادي أريا للإنشاد والموسيقى — صوت الجامعة، فن الإنشاد وروح الموسيقى.">
+<link rel="icon" href="./aria-logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --alabaster:#F5F4F0;
+  --ink:#111111;
+  --stone:#E4E2DC;
+  --stone-soft:#EFEDE7;
+  --gold:#C5A059;
+  --gold-dark:#A8833F;
+  --muted:#6B675F;
+  --white:#FFFFFF;
+  --success:#2F6B4F;
+  --error:#B3402F;
+  --radius:18px;
+  --shadow:0 18px 45px rgba(17,17,17,.08);
+  --font-ar:"Tajawal",system-ui,sans-serif;
+  --font-en:"Cormorant Garamond",Georgia,serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--alabaster);
+  color:var(--ink);
+  font-family:var(--font-ar);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+:focus-visible{
+  outline:3px solid rgba(197,160,89,.55);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+.container{
+  width:min(1180px,92%);
+  margin-inline:auto;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(245,244,240,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(17,17,17,.08);
+}
+.nav{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-logo{
+  height:46px;
+  width:auto;
+  mix-blend-mode:multiply;
+  object-fit:contain;
+}
+.brand-text{line-height:1.1}
+.brand-name{
+  display:block;
+  font-weight:800;
+  font-size:1.18rem;
+  letter-spacing:.2px;
+}
+.brand-sub{
+  display:block;
+  color:var(--muted);
+  font-size:.73rem;
+  font-family:var(--font-en);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.nav-links a{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.95rem;
+  transition:.2s ease;
+}
+.nav-links a:hover{background:var(--stone)}
+.nav-links a.active{color:var(--gold-dark);background:rgba(197,160,89,.13)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{
+  border:1px solid var(--stone);
+  background:var(--white);
+  border-radius:999px;
+  padding:9px 13px;
+  font-weight:700;
+  font-size:.82rem;
+  cursor:pointer;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  cursor:pointer;
+  border-radius:999px;
+  font-weight:800;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn-gold{
+  background:var(--gold);
+  color:#fff;
+  padding:12px 22px;
+  box-shadow:0 10px 24px rgba(197,160,89,.28);
+}
+.btn-gold:hover{background:var(--gold-dark);transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+  padding:12px 22px;
+}
+.btn-outline:hover{background:var(--ink);color:var(--alabaster)}
+.btn-sm{padding:9px 16px;font-size:.85rem}
+
+.menu-btn{
+  display:none;
+  width:46px;height:46px;
+  border:1px solid var(--stone);
+  background:var(--white);
+  border-radius:14px;
+  cursor:pointer;
+}
+.menu-btn span{
+  display:block;
+  width:20px;height:2px;
+  background:var(--ink);
+  margin:4px auto;
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:70px 0 84px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:48px;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 15px;
+  border:1px solid rgba(197,160,89,.45);
+  border-radius:999px;
+  background:rgba(197,160,89,.08);
+  color:var(--gold-dark);
+  font-weight:700;
+  font-size:.85rem;
+}
+.hero h1{
+  margin:22px 0 18px;
+  font-size:clamp(2.35rem,5.2vw,4.05rem);
+  line-height:1.14;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+.hero h1 .gold{color:var(--gold)}
+.hero p.lead{
+  margin:0 0 30px;
+  max-width:610px;
+  color:var(--muted);
+  font-size:1.08rem;
+}
+.hero-visual{
+  position:relative;
+  border-radius:28px;
+  overflow:hidden;
+  border:1px solid var(--stone);
+  box-shadow:var(--shadow);
+  background:var(--stone-soft);
+  min-height:420px;
+}
+.hero-visual img{
+  width:100%;
+  height:100%;
+  min-height:420px;
+  object-fit:cover;
+}
+.hero-visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(17,17,17,.03),rgba(17,17,17,.42));
+}
+.hero-caption{
+  position:absolute;
+  z-index:2;
+  right:22px;
+  bottom:22px;
+  color:#fff;
+  background:rgba(17,17,17,.72);
+  padding:12px 18px;
+  border-radius:14px;
+  font-size:.9rem;
+}
+.join-bar{
+  margin-top:34px;
+  max-width:640px;
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:20px;
+  padding:10px;
+  display:flex;
+  gap:8px;
+  box-shadow:var(--shadow);
+}
+.join-bar input{
+  flex:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  padding:14px 18px;
+  font-size:.98rem;
+  color:var(--ink);
+}
+.join-bar input::placeholder{color:#9a958c}
+.join-note{
+  margin-top:10px;
+  font-size:.82rem;
+  color:var(--muted);
+}
+.hero-stats{
+  display:flex;
+  gap:34px;
+  margin-top:34px;
+  flex-wrap:wrap;
+}
+.stat strong{
+  display:block;
+  font-size:1.7rem;
+  font-weight:800;
+}
+.stat span{
+  color:var(--muted);
+  font-size:.88rem;
+}
+
+/* Sections */
+section{padding:82px 0}
+.section-head{
+  max-width:720px;
+  margin:0 auto 48px;
+  text-align:center;
+}
+.section-head h2{
+  margin:12px 0 14px;
+  font-size:clamp(1.8rem,3.4vw,2.6rem);
+  font-weight:800;
+}
+.section-head p{
+  margin:0;
+  color:var(--muted);
+}
+.kicker{
+  color:var(--gold-dark);
+  font-weight:800;
+  font-size:.85rem;
+  letter-spacing:.05em;
+}
+
+/* About */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:46px;
+  align-items:center;
+}
+.about-card{
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:26px;
+  padding:38px;
+  box-shadow:var(--shadow);
+}
+.about-card h3{margin:0 0 14px;font-size:1.5rem}
+.about-card p{margin:0 0 18px;color:var(--muted)}
+.values{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.values li{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:13px 15px;
+  background:var(--stone-soft);
+  border-radius:14px;
+  font-size:.95rem;
+}
+.values li b{white-space:nowrap}
+.about-media{
+  position:relative;
+  border-radius:26px;
+  overflow:hidden;
+  min-height:440px;
+  border:1px solid var(--stone);
+}
+.about-media img{width:100%;height:100%;object-fit:cover;min-height:440px}
+.about-badge{
+  position:absolute;
+  top:22px;
+  right:22px;
+  background:rgba(245,244,240,.94);
+  border:1px solid var(--stone);
+  border-radius:16px;
+  padding:12px 16px;
+  font-weight:700;
+  font-size:.9rem;
+}
+
+/* Tracks */
+.tracks{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.track{
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:22px;
+  padding:28px 24px;
+  transition:.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+.track:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+  border-color:rgba(197,160,89,.55);
+}
+.track-icon{
+  width:58px;height:58px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:rgba(197,160,89,.14);
+  color:var(--gold-dark);
+  margin-bottom:18px;
+}
+.track-icon svg{width:28px;height:28px}
+.track h3{margin:0 0 8px;font-size:1.15rem}
+.track p{margin:0;color:var(--muted);font-size:.93rem}
+.track-en{
+  display:block;
+  margin-top:14px;
+  color:var(--gold-dark);
+  font-family:var(--font-en);
+  font-size:.82rem;
+  letter-spacing:.05em;
+}
+
+/* Events */
+.events{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.event{
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:22px;
+  padding:24px;
+}
+.event-date{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.event-day{
+  width:58px;height:58px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:var(--ink);
+  color:var(--alabaster);
+  text-align:center;
+  line-height:1.1;
+}
+.event-day b{font-size:1.25rem;display:block}
+.event-day span{font-size:.7rem;opacity:.75}
+.event-tag{
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  background:rgba(197,160,89,.14);
+  color:var(--gold-dark);
+}
+.event h3{margin:0 0 8px;font-size:1.18rem}
+.event p{margin:0 0 16px;color:var(--muted);font-size:.94rem}
+.event-meta{
+  display:flex;
+  gap:16px;
+  color:var(--muted);
+  font-size:.85rem;
+  border-top:1px solid var(--stone);
+  padding-top:14px;
+}
+
+/* Registration */
+.register{
+  background:linear-gradient(180deg,rgba(228,226,220,.55),var(--alabaster));
+}
+.register-grid{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:36px;
+  align-items:start;
+}
+.form-card{
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:26px;
+  padding:34px;
+  box-shadow:var(--shadow);
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:.9rem}
+.hint{color:var(--muted);font-size:.78rem;font-weight:500}
+input,select,textarea{
+  width:100%;
+  border:1.5px solid var(--stone);
+  background:var(--alabaster);
+  border-radius:14px;
+  padding:13px 15px;
+  color:var(--ink);
+  transition:.18s ease;
+}
+input:hover,select:hover,textarea:hover{border-color:#c9c5bb}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  background:var(--white);
+  outline:none;
+}
+textarea{min-height:110px;resize:vertical}
+.error{
+  display:none;
+  color:var(--error);
+  font-size:.8rem;
+  font-weight:600;
+}
+.field.invalid input{border-color:var(--error)}
+.field.invalid .error{display:block}
+.form-status{
+  display:none;
+  margin-top:16px;
+  padding:13px 16px;
+  border-radius:14px;
+  font-size:.9rem;
+  font-weight:700;
+}
+.form-status.success{display:block;background:rgba(47,107,79,.1);color:var(--success)}
+.form-status.error{display:block;background:rgba(179,64,47,.09);color:var(--error)}
+
+/* Member pass */
+.pass{
+  position:sticky;
+  top:100px;
+  background:var(--ink);
+  color:var(--alabaster);
+  border-radius:26px;
+  padding:30px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.pass::before{
+  content:"";
+  position:absolute;
+  inset:auto -70px -110px auto;
+  width:260px;height:260px;
+  border-radius:50%;
+  background:rgba(197,160,89,.2);
+  filter:blur(48px);
+}
+.pass-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+.pass-logo{
+  height:44px;
+  width:auto;
+  mix-blend-mode:multiply;
+  filter:invert(1) brightness(1.8);
+}
+.pass-id{
+  font-family:var(--font-en);
+  font-size:.8rem;
+  letter-spacing:.1em;
+  color:var(--gold);
+}
+.pass h3{
+  margin:0 0 6px;
+  font-size:1.55rem;
+  color:#fff;
+}
+.pass-sub{margin:0 0 24px;color:rgba(245,244,240,.72);font-size:.92rem}
+.pass-rows{display:grid;gap:12px;position:relative;z-index:1}
+.pass-row{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px 15px;
+  background:rgba(245,244,240,.07);
+  border:1px solid rgba(245,244,240,.12);
+  border-radius:14px;
+}
+.pass-row span{color:rgba(245,244,240,.62);font-size:.82rem}
+.pass-row b{font-size:.94rem}
+.pass-status{
+  margin-top:22px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(197,160,89,.15);
+  border:1px solid rgba(197,160,89,.35);
+  color:#EAD9B3;
+  font-size:.88rem;
+  font-weight:700;
+}
+.pass-empty{
+  text-align:center;
+  color:rgba(245,244,240,.7);
+  padding:24px 0;
+}
+
+/* Directory */
+.toolbar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.search{
+  flex:1;
+  min-width:250px;
+  max-width:430px;
+  position:relative;
+}
+.search input{padding-right:44px}
+.search svg{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;height:18px;
+  color:var(--muted);
+}
+.members{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.member{
+  background:var(--white);
+  border:1px solid var(--stone);
+  border-radius:20px;
+  padding:20px;
+}
+.member-top{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+.avatar{
+  width:48px;height:48px;
+  flex:0 0 48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--ink);
+  color:var(--gold);
+  font-weight:800;
+}
+.member h4{margin:0;font-size:1.02rem}
+.member small{color:var(--muted)}
+.member-meta{
+  display:grid;
+  gap:7px;
+  font-size:.86rem;
+  color:var(--muted);
+}
+.member-meta b{color:var(--ink)}
+.member-track{
+  display:inline-block;
+  margin-top:14px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(197,160,89,.13);
+  color:var(--gold-dark);
+  font-size:.78rem;
+  font-weight:700;
+}
+.empty{
+  text-align:center;
+  padding:48px 20px;
+  background:var(--white);
+  border:1px dashed var(--stone);
+  border-radius:20px;
+  color:var(--muted);
+}
+
+/* Footer */
+.site-footer{
+  background:var(--ink);
+  color:rgba(245,244,240,.78);
+  padding:58px 0 26px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.3fr .8fr .8fr;
+  gap:38px;
+  padding-bottom:34px;
+  border-bottom:1px solid rgba(245,244,240,.13);
+}
+.footer-brand{display:flex;gap:14px;align-items:flex-start}
+.footer-logo{
+  height:48px;width:auto;
+  mix-blend-mode:multiply;
+  filter:invert(1) brightness(1.8);
+}
+.site-footer h4{
+  color:#fff;
+  margin:0 0 14px;
+  font-size:1.02rem;
+}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-top:22px;
+  font-size:.82rem;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  z-index:100;
+  bottom:24px;
+  left:24px;
+  transform:translateY(140%);
+  background:var(--ink);
+  color:var(--alabaster);
+  border:1px solid rgba(197,160,89,.5);
+  border-radius:16px;
+  padding:15px 20px;
+  font-weight:700;
+  box-shadow:var(--shadow);
+  transition:transform .35s ease;
+  max-width:min(360px,88vw);
+}
+.toast.show{transform:translateY(0)}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero-grid,.about-grid,.register-grid{grid-template-columns:1fr}
+  .tracks{grid-template-columns:repeat(2,1fr)}
+  .events,.members{grid-template-columns:repeat(2,1fr)}
+  .pass{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav-links,.nav .btn-gold{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{
+    display:grid;
+    position:absolute;
+    top:82px;
+    right:4%;
+    left:4%;
+    background:var(--white);
+    border:1px solid var(--stone);
+    border-radius:20px;
+    padding:12px;
+    box-shadow:var(--shadow);
+  }
+  .hero{padding:48px 0 62px}
+  section{padding:62px 0}
+  .tracks,.events,.members,.form-grid{grid-template-columns:1fr}
+  .join-bar{flex-direction:column}
+  .join-bar .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Aria — الصفحة الرئيسية">
+      <img class="brand-logo" src="./aria-logo.png" alt="شعار نادي أريا" onerror="this.replaceWith(fallbackLogo())">
+      <span class="brand-text">
+        <span class="brand-name">أريا</span>
+        <span class="brand-sub">Aria Music & Nasheed</span>
+      </span>
+    </a>
+
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#about">عن النادي</a></li>
+        <li><a href="#tracks">المسارات</a></li>
+        <li><a href="#events">الفعاليات</a></li>
+        <li><a href="#members">الأعضاء</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" type="button" id="langToggle">EN</button>
+      <a class="btn btn-gold" href="#register">انضم إلينا / Join Club</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">♪ نادي جامعي للإنشاد والموسيقى</span>
+        <h1>
+          نادي الإنشاد والموسيقى —<br>
+          <span class="gold">صوت الجامعة، فن الإنشاد وروح الموسيقى</span>
+        </h1>
+        <p class="lead">
+          نادي <strong>أريا</strong> مساحة جامعية تجمع الأصوات والمواهب حول الإنشاد، الغناء الجماعي، العزف، القيادة الموسيقية، والهندسة الصوتية — لنصنع حضورًا فنيًا راقيًا داخل الحرم الجامعي وخارجه.
+        </p>
+
+        <form class="join-bar" id="quickJoinForm" novalidate>
+          <label class="sr-only" for="quickEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">البريد الإلكتروني الجامعي</label>
+          <input id="quickEmail" type="email" placeholder="أدخل بريدك الإلكتروني الجامعي" autocomplete="email">
+          <button class="btn btn-gold" type="submit">انضم الآن / Register</button>
+        </form>
+        <p class="join-note" id="quickNote">نقبل البريد الجامعي والبريد الطلابي القياسي. سيتم ملء بريدك في استمارة التسجيل الكاملة.</p>
+
+        <div class="hero-stats">
+          <div class="stat"><strong>4</strong><span>مسارات فنية</span></div>
+          <div class="stat"><strong>أسبوعيًا</strong><span>حصص تدريب</span></div>
+          <div class="stat"><strong>مفتوح</strong><span>لجميع الطلبة</span></div>
+        </div>
+      </div>
+
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="فرقة إنشاد وموسيقى أثناء التدريب الجماعي">
+        <figcaption class="hero-caption">تدريب جماعي · Ensemble Rehearsal</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">عن النادي / About Aria</span>
+        <h2>فنٌ يجمع الأصوات، وروحٌ تصنع المجتمع</h2>
+        <p>نؤمن بأن الإنشاد والموسيقى لغة جامعة تجمع المواهب، تنمّي الذوق الفني، وتمنح الطلبة مسرحًا حقيقيًا للتعبير والإبداع.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>رسالتنا</h3>
+          <p>
+            نُنمّي مواهب الطلبة في الإنشاد والموسيقى عبر تدريب منتظم، ورشات متخصصة، وعروض جامعية، وتعاون بين الأصوات والآلات والإنتاج الصوتي.
+          </p>
+          <ul class="values">
+            <li><b>التمكّن الفني:</b> تدريب صوتي وموسيقي متدرّج.</li>
+            <li><b>العمل الجماعي:</b> كورال، فرق آلات، وفرق إنتاج.</li>
+            <li><b>الحضور الجامعي:</b> فعاليات ومناسبات داخل الحرم.</li>
+            <li><b>القيم الفنية:</b> احترام، انضباط، إبداع، وروح الفريق.</li>
+          </ul>
+        </article>
+
+        <figure class="about-media" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=1200&q=80" alt="أعضاء نادي موسيقي أثناء الاستعداد لعرض فني">
+          <figcaption class="about-badge">مجتمع موسيقي جامعي</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">المسارات / Tracks</span>
+        <h2>أربعة مسارات لبناء موهبتك</h2>
+        <p>اختر المسار الأقرب لشغفك، وستحصل على تدريب عملي ضمن فرق النادي.</p>
+      </div>
+
+      <div class="tracks">
+        <article class="track">
+          <div class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="19" cy="16" r="3"/></svg>
+          </div>
+          <h3>الإنشاد والكورال</h3>
+          <p>تدريب على الأداء الصوتي، النغم، التوحيد الجماعي، والغناء الكورالي.</p>
+          <span class="track-en">Chanting & Vocal Choir</span>
+        </article>
+
+        <article class="track">
+          <div class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M8 7h8M6 11h12M9 15h6"/></svg>
+          </div>
+          <h3>العزف والآلات</h3>
+          <p>تعلّم العزف، الإيقاع، والتنسيق الموسيقي ضمن فرق النادي.</p>
+          <span class="track-en">Instruments & Performance</span>
+        </article>
+
+        <article class="track">
+          <div class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c4-9 12-9 16 0"/><path d="M12 4v6"/><path d="M9 7l3-3 3 3"/></svg>
+          </div>
+          <h3>القيادة والأداء</h3>
+          <p>مهارات قيادة الفرقة، الحضور المسرحي، وإدارة الأداء أمام الجمهور.</p>
+          <span class="track-en">Conduction & Stage</span>
+        </article>
+
+        <article class="track">
+          <div class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v9"/><path d="M8 12a4 4 0 008 0"/><path d="M5 20h14"/></svg>
+          </div>
+          <h3>الهندسة الصوتية والإنتاج</h3>
+          <p>التسجيل، المكساج، الماسترينغ، وإنتاج الأعمال الصوتية والموسيقية.</p>
+          <span class="track-en">Audio Engineering & Production</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">الفعاليات / Events</span>
+        <h2>التدريبات والعروض القادمة</h2>
+        <p>احتفظ بهذه الأوقات في تقويمك وانضم إلى تدريبات أريا الأسبوعية.</p>
+      </div>
+
+      <div class="events" id="eventsGrid"></div>
+    </div>
+  </section>
+
+  <section class="register" id="register">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">التسجيل / Registration</span>
+        <h2>انضم إلى نادي أريا</h2>
+        <p>املأ الاستمارة الجامعية، وستظهر لك بطاقة عضوية رقمية فور إرسال الطلب.</p>
+      </div>
+
+      <div class="register-grid">
+        <form class="form-card" id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fullName">الاسم الكامل <span aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="مثال: محمد أمين بن علي" required>
+              <span class="error">يرجى إدخال الاسم الكامل.</span>
+            </div>
+
+            <div class="field full">
+              <label for="email">البريد الإلكتروني الجامعي <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="example@univ.dz" required>
+              <span class="hint">يُقبل البريد الجامعي أو الطلابي القياسي، مثل النطاقات التي تنتهي بـ <b>.dz</b> أو <b>.edu</b>.</span>
+              <span class="error">يرجى إدخال بريد إلكتروني جامعي صالح.</span>
+            </div>
+
+            <div class="field">
+              <label for="faculty">الكلية / التخصص <span aria-hidden="true">*</span></label>
+              <input id="faculty" name="faculty" type="text" placeholder="مثال: كلية الحاسبات والذكاء الاصطناعي" required>
+              <span class="error">يرجى إدخال الكلية أو التخصص.</span>
+            </div>
+
+            <div class="field">
+              <label for="track">المسار المفضل <span aria-hidden="true">*</span></label>
+              <select id="track" name="track" required>
+                <option value="">اختر مسارك</option>
+                <option value="إنشاد">إنشاد</option>
+                <option value="موسيقى">موسيقى</option>
+                <option value="كورال">كورال</option>
+                <option value="هندسة صوتية">هندسة صوتية</option>
+              </select>
+              <span class="error">يرجى اختيار المسار المفضل.</span>
+            </div>
+
+            <div class="field full">
+              <label for="notes">ملاحظات أو الآلة الموسيقية <span class="hint">(اختياري)</span></label>
+              <textarea id="notes" name="notes" placeholder="مثال: أستطيع العزف على العود، أو أرغب بالانضمام إلى الكورال."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" type="submit" id="submitBtn" style="width:100%;margin-top:18px">
+            إرسال طلب الانضمام / Submit Registration
+          </button>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="pass" id="memberPass" aria-live="polite">
+          <div class="pass-top">
+            <img class="pass-logo" src="./aria-logo.png" alt="شعار أريا" onerror="this.replaceWith(fallbackLogo(true))">
+            <span class="pass-id">ARIA MEMBER PASS</span>
+          </div>
+
+          <div id="passContent">
+            <div class="pass-empty">
+              <p style="margin:0">لم يتم إنشاء بطاقة بعد.</p>
+              <p style="margin:8px 0 0;font-size:.9rem">أرسل استمارة التسجيل لعرض بطاقة العضوية الرقمية.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="members">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">الأعضاء / Members</span>
+        <h2>سجل الأعضاء ولوحة التنظيم</h2>
+        <p>عرض مباشر للطلبات المحفوظة محليًا، مع إمكانية البحث والتصفية وتصدير القائمة.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="memberSearch" type="search" placeholder="ابحث بالاسم أو البريد أو الكلية" aria-label="بحث في الأعضاء">
+        </div>
+
+        <select id="trackFilter" aria-label="تصفية حسب المسار">
+          <option value="">كل المسارات</option>
+          <option value="إنشاد">إنشاد</option>
+          <option value="موسيقى">موسيقى</option>
+          <option value="كورال">كورال</option>
+          <option value="هندسة صوتية">هندسة صوتية</option>
+        </select>
+
+        <button class="btn btn-outline btn-sm" id="exportCsv" type="button">تصدير CSV / Export CSV</button>
+      </div>
+
+      <div class="members" id="membersGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="./aria-logo.png" alt="شعار أريا" onerror="this.replaceWith(fallbackLogo(true))">
+        <div>
+          <h4>أريا — نادي الإنشاد والموسيقى</h4>
+          <p style="margin:0;max-width:360px">صوت الجامعة، فن الإنشاد وروح الموسيقى. مساحة للطلبة الموهوبين ليتعلموا، يبدعوا، ويؤدّوا.</p>
+        </div>
+      </div>
+
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#about">عن النادي</a></li>
+          <li><a href="#tracks">المسارات</a></li>
+          <li><a href="#events">الفعاليات</a></li>
+          <li><a href="#register">التسجيل</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:aria.club@university.dz">aria.club@university.dz</a></li>
+          <li><a href="#register">انضم إلى النادي</a></li>
+          <li><a href="#members">سجل الأعضاء</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Aria — نادي الإنشاد والموسيقى. جميع الحقوق محفوظة.</span>
+      <span>Music & Nasheed Club · Aria</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   ARIA — نادي الإنشاد والموسيقى
+   Single-file front-end application
+   ========================================================= */
+
+const STORAGE_KEY = "aria_members_v1";
+const BACKEND_ENDPOINT = ""; // ضع رابط Webhook / Apps Script هنا عند الجاهزية
+
+/* ---------- Logo fallback ---------- */
+function fallbackLogo(inverted = false){
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 120 120");
+  svg.setAttribute("width","46");
+  svg.setAttribute("height","46");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","شعار أريا");
+  svg.innerHTML = `
+    <circle cx="60" cy="60" r="54" fill="${inverted ? "#F5F4F0" : "#111111"}"/>
+    <path d="M60 25v52" stroke="${inverted ? "#111111" : "#C5A059"}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60 25c18 0 27 10 27 24" stroke="${inverted ? "#111111" : "#C5A059"}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="86" r="10" fill="${inverted ? "#111111" : "#C5A059"}"/>
+  `;
+  return svg;
+}
+
+/* ---------- Events data ---------- */
+const events = [
+  {
+    day:"14", month:"ديسمبر",
+    title:"ليلة الإنشاد الجامعية",
+    description:"عرض إنشادي جماعي يضم كورال أريا وفرق الآلات، ضمن فعاليات الحرم الجامعي.",
+    time:"18:30", place:"المدرج الكبير",
+    tag:"عرض جامعي"
+  },
+  {
+    day:"18", month:"ديسمبر",
+    title:"ورشة التدريب الصوتي",
+    description:"ورشة عملية حول التحكم بالنَفَس، ضبط النغمة، وأساسيات الأداء الجماعي.",
+    time:"16:00", place:"قاعة الموسيقى",
+    tag:"تدريب"
+  },
+  {
+    day:"22", month:"ديسمبر",
+    title:"جلسة إنتاج صوتي",
+    description:"تعرف على التسجيل، المكساج، ومعالجة الصوت باستخدام أدوات الإنتاج الأساسية.",
+    time:"14:00", place:"استوديو النادي",
+    tag:"هندسة صوتية"
+  }
+];
+
+function renderEvents(){
+  document.getElementById("eventsGrid").innerHTML = events.map(event => `
+    <article class="event">
+      <div class="event-date">
+        <div class="event-day"><b>${event.day}</b><span>${event.month}</span></div>
+        <span class="event-tag">${event.tag}</span>
+      </div>
+      <h3>${event.title}</h3>
+      <p>${event.description}</p>
+      <div class="event-meta">
+        <span>🕒 ${event.time}</span>
+        <span>📍 ${event.place}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* ---------- Members storage ---------- */
+function getMembers(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch{
+    return [];
+  }
+}
+
+function saveMembers(members){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+}
+
+function makeRegistrationId(){
+  const random = Math.random().toString(36).slice(2,7).toUpperCase();
+  return `ARIA-${new Date().getFullYear()}-${random}`;
+}
+
+/* ---------- Backend hook ----------
+   Replace BACKEND_ENDPOINT with:
+   - n8n / Make webhook URL
+   - Google Apps Script /exec URL
+   - EmailJS-compatible endpoint
+
+   The endpoint should accept a JSON POST request.
+   Google Apps Script uses doPost(e), which runs when an HTTP POST request reaches the deployed web app. [1][2]
+------------------------------------------------------ */
+async function sendRegistrationToBackend(memberData){
+  if(!BACKEND_ENDPOINT){
+    // Local development mode: no external endpoint configured.
+    return { ok:true, simulated:true };
+  }
+
+  const response = await fetch(BACKEND_ENDPOINT, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify(memberData)
+  });
+
+  if(!response.ok){
+    throw new Error(`Backend responded with status ${response.status}`);
+  }
+
+  return await response.json().catch(() => ({ ok:true }));
+}
+
+/* ---------- Validation ---------- */
+function isValidUniversityEmail(email){
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const universityHint = /\.(dz|edu)(\.|$)/i;
+  return pattern.test(email) && universityHint.test(email);
+}
+
+function setFieldState(field, isValid){
+  field.classList.toggle("invalid", !isValid);
+  return isValid;
+}
+
+/* ---------- Member pass ---------- */
+function renderPass(member){
+  const initials = member.fullName
+    .trim()
+    .split(/\s+/)
+    .slice(0,2)
+    .map(word => word[0])
+    .join("");
+
+  document.getElementById("passContent").innerHTML = `
+    <h3>${escapeHtml(member.fullName)}</h3>
+    <p class="pass-sub">عضوية نادي أريا للإنشاد والموسيقى</p>
+
+    <div class="pass-rows">
+      <div class="pass-row"><span>البريد الجامعي</span><b>${escapeHtml(member.email)}</b></div>
+      <div class="pass-row"><span>الكلية / التخصص</span><b>${escapeHtml(member.faculty)}</b></div>
+      <div class="pass-row"><span>المسار المفضل</span><b>${escapeHtml(member.track)}</b></div>
+      <div class="pass-row"><span>رقم التسجيل</span><b>${escapeHtml(member.id)}</b></div>
+      <div class="pass-row"><span>تاريخ الطلب</span><b>${escapeHtml(member.registeredAt)}</b></div>
+    </div>
+
+    <div class="pass-status">تم استلام طلبك — سيصلك تأكيد عبر بريدك الجامعي.</div>
+  `;
+}
+
+function escapeHtml(value){
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* ---------- Members directory ---------- */
+function renderMembers(){
+  const query = document.getElementById("memberSearch").value.trim().toLowerCase();
+  const track = document.getElementById("trackFilter").value;
+  const members = getMembers();
+
+  const filtered = members.filter(member => {
+    const matchesTrack = !track || member.track === track;
+    const haystack = `${member.fullName} ${member.email} ${member.faculty}`.toLowerCase();
+    return matchesTrack && (!query || haystack.includes(query));
+  });
+
+  const grid = document.getElementById("membersGrid");
+
+  if(!filtered.length){
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <h3 style="margin:0 0 8px;color:var(--ink)">لا توجد نتائج بعد</h3>
+        <p style="margin:0">سجّل أول عضو أو عدّل معايير البحث والتصفية.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(member => {
+    const initials = member.fullName.trim().split(/\s+/).slice(0,2).map(word => word[0]).join("");
+    return `
+      <article class="member">
+        <div class="member-top">
+          <div class="avatar" aria-hidden="true">${escapeHtml(initials)}</div>
+          <div>
+            <h4>${escapeHtml(member.fullName)}</h4>
+            <small>${escapeHtml(member.faculty)}</small>
+          </div>
+        </div>
+        <div class="member-meta">
+          <span><b>البريد:</b> ${escapeHtml(member.email)}</span>
+          <span><b>رقم التسجيل:</b> ${escapeHtml(member.id)}</span>
+          <span><b>تاريخ التسجيل:</b> ${escapeHtml(member.registeredAt)}</span>
+        </div>
+        <span class="member-track">${escapeHtml(member.track)}</span>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ---------- CSV export ---------- */
+function exportMembersCsv(){
+  const members = getMembers();
+  if(!members.length){
+    showToast("لا يوجد أعضاء لتصديرهم حاليًا.");
+    return;
+  }
+
+  const headers = ["Registration ID","Full Name","University Email","Faculty / Department","Preferred Track","Notes / Instrument","Registered At"];
+  const rows = members.map(member => [
+    member.id, member.fullName, member.email, member.faculty, member.track, member.notes, member.registeredAt
+  ]);
+
+  const csv = [headers, ...rows]
+    .map(row => row.map(value => `"${String(value ?? "").replaceAll('"','""')}"`).join(","))
+    .join("\n");
+
+  const blob = new Blob([`\uFEFF${csv}`], { type:"text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "aria-members.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  showToast("تم تصدير سجل الأعضاء بصيغة CSV.");
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+}
+
+/* ---------- Form submission ---------- */
+document.getElementById("registrationForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  const fullNameField = document.getElementById("fullName").closest(".field");
+  const emailField = document.getElementById("email").closest(".field");
+  const facultyField = document.getElementById("faculty").closest(".field");
+  const trackField = document.getElementById("track").closest(".field");
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const faculty = document.getElementById("faculty").value.trim();
+  const track = document.getElementById("track").value;
+  const notes = document.getElementById("notes").value.trim();
+
+  const checks = [
+    setFieldState(fullNameField, fullName.length >= 3),
+    setFieldState(emailField, isValidUniversityEmail(email)),
+    setFieldState(facultyField, faculty.length >= 2),
+    setFieldState(trackField, Boolean(track))
+  ];
+
+  const status = document.getElementById("formStatus");
+  if(checks.includes(false)){
+    status.className = "form-status error";
+    status.textContent = "يرجى تصحيح الحقول المطلوبة قبل الإرسال.";
+    return;
+  }
+
+  const duplicate = getMembers().some(member => member.email.toLowerCase() === email.toLowerCase());
+  if(duplicate){
+    status.className = "form-status error";
+    status.textContent = "هذا البريد الإلكتروني مسجل مسبقًا في نادي أريا.";
+    return;
+  }
+
+  const submitButton = document.getElementById("submitBtn");
+  const originalText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "جارٍ إرسال الطلب…";
+
+  const member = {
+    id: makeRegistrationId(),
+    fullName,
+    email,
+    faculty,
+    track,
+    notes,
+    registeredAt: new Date().toLocaleString("ar-DZ")
+  };
+
+  try{
+    await sendRegistrationToBackend(member);
+    const members = getMembers();
+    members.unshift(member);
+    saveMembers(members);
+
+    renderPass(member);
+    renderMembers();
+
+    status.className = "form-status success";
+    status.textContent = "تم استلام طلبك بنجاح. سيصلك تأكيد عبر بريدك الجامعي.";
+    this.reset();
+    showToast("تم إنشاء بطاقة عضوية أريا الرقمية.");
+  }catch(error){
+    status.className = "form-status error";
+    status.textContent = "تعذّر إرسال الطلب إلى الخادم. حاول مرة أخرى لاحقًا.";
+    showToast("تعذّر الاتصال بخدمة التسجيل.");
+  }finally{
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+  }
+});
+
+/* ---------- Quick join bar ---------- */
+document.getElementById("quickJoinForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  const email = document.getElementById("quickEmail").value.trim();
+  const note = document.getElementById("quickNote");
+
+  if(!isValidUniversityEmail(email)){
+    note.textContent = "يرجى إدخال بريد إلكتروني جامعي صالح، مثل example@univ.dz.";
+    note.style.color = "var(--error)";
+    return;
+  }
+
+  document.getElementById("email").value = email;
+  note.textContent = "تم ملء البريد في استمارة التسجيل. أكمل باقي البيانات لإصدار بطاقتك.";
+  note.style.color = "var(--success)";
+  document.getElementById("register").scrollIntoView({ behavior:"smooth" });
+});
+
+/* ---------- UI controls ---------- */
+document.getElementById("memberSearch").addEventListener("input", renderMembers);
+document.getElementById("trackFilter").addEventListener("change", renderMembers);
+document.getElementById("exportCsv").addEventListener("click", exportMembersCsv);
+
+document.getElementById("menuBtn").addEventListener("click", function(){
+  const links = document.getElementById("navLinks");
+  const isOpen = links.classList.toggle("open");
+  this.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+    document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  });
+});
+
+document.getElementById("langToggle").addEventListener("click", function(){
+  const isArabic = document.documentElement.lang === "ar";
+  document.documentElement.lang = isArabic ? "en" : "ar";
+  document.documentElement.dir = isArabic ? "ltr" : "rtl";
+  this.textContent = isArabic ? "ع" : "EN";
+  showToast(isArabic ? "English layout enabled." : "تم تفعيل الواجهة العربية.");
+});
+
+/* ---------- Initialize ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+renderEvents();
+renderMembers();
+</script>
+</body>
+</html>
